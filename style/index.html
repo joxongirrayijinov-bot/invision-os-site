@@ -179,6 +179,7 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
         '<div style="color:var(--muted);font-size:12px;margin-top:6px">Папка: ' + esc(a.files.join(' · ')) + (a.upd ? ' · обновлено ' + esc(a.upd) : '') + '</div>' +
         (a.rules.length ? '<details style="margin-top:6px"><summary style="font-size:13px">Что знает</summary>' + list(a.rules) + '</details>' : ''));
     });
+    if (D.health) { h += '<h2>🩺 Здоровье</h2>' + card('<b>На контроле (анализы)</b>' + list(D.health.watch)) + card('<b>Журнал самочувствия — последнее</b>' + list(D.health.log)); }
     h += '<h2>Папка Self</h2>' + card(D.self.map(function(s){ return '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>' + esc(s.name) + '</span><span style="color:var(--muted)">' + (s.ok ? s.files + ' файлов' : 'загружается') + '</span></div>'; }).join(''));
     h += '<h2>Идеальный день</h2>' + card(list(D.day));
     h += '<h2>Идеальные привычки</h2>' + D.habits.map(function(s){ return card('<b>' + esc(s.t) + '</b>' + list(s.items)); }).join('');
