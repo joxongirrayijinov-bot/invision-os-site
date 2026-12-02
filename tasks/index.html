@@ -155,6 +155,28 @@ background:#252a33;color:#fff;border-radius:12px;padding:11px 14px;font-size:14p
 .lst .cm .amb{color:var(--muted);font-weight:500}
 .lst .cm .red{color:var(--red);font-weight:500}
 .lst .col>header{color:var(--muted);font-weight:600}
+/* 02.12.2026 — список точь-в-точь как Apple Заметки («приятно смотреть, привычно, шрифт поменьше, всё видно за раз»):
+   чёрный фон, заголовок раздела жирным, серый кружок и текст 15 px, без линий, без счётчиков и плашек; готовое — жёлтый кружок, серый текст */
+:root.plain .hdr{padding:8px 16px 0}
+:root.plain .h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+:root.plain .conn{background:none;padding:8px 4px}:root.plain .conn span{display:none}
+:root.plain .ic{background:none;width:30px;height:30px;font-size:14px;color:#ffd60a}
+:root.plain .tabs{gap:16px;padding:4px 16px 2px}
+:root.plain .tab{background:none;border-radius:0;padding:4px 0;font-size:13px;font-weight:500;color:var(--muted)}
+:root.plain .tab.on{background:none;color:#ffd60a}:root.plain .tab b{margin-left:4px;font-weight:400}
+.board.lst{padding:0 16px 14px}
+.lst .col{margin-bottom:0}
+.lst .col>header{padding:12px 0 3px;font-size:16px;font-weight:700;color:var(--fg);letter-spacing:-.01em}
+.lst .col.one>header .cc{display:none}
+.lst .col[data-col="done"]>header{color:var(--muted);font-size:13px;font-weight:600;padding-top:16px}
+.lst .card .cin{padding:3.5px 0;gap:9px;border-bottom:0}
+.lst .chk{width:17px;height:17px;margin-top:1.5px;border:1.5px solid #636366;opacity:1}
+.lst .ct{font-size:15px;line-height:20px;font-weight:400}
+.lst .card.dn .chk{background:#ffd60a;border-color:#ffd60a}
+.lst .card.dn .chk::before{border-color:#000;left:4.5px;top:1px;width:4px;height:8px;border-width:0 1.7px 1.7px 0}
+.lst .card.dn .ct{text-decoration:none;opacity:1;color:#8e8e93}
+:root.plain .lnew{border-top:0;padding-top:4px}
+:root.plain .lnew input{padding:9px 12px;border-radius:10px}
 </style></head>
 <body>
 <div id="app"><div class="boot">Открываю…</div></div>
@@ -430,6 +452,7 @@ function render(){
 // группа клиента (25.11.2026): одна строка, нажал — под ней раскрылись задачи; во время поиска и фильтра раскрыта всегда
 function groupOf(c){var t=String(c.title||'').toLowerCase(),g=D.groups||{};for(var k in g){try{if(new RegExp(g[k][1]).test(t))return k;}catch(e){}}return null;}
 function cardsHtml(cs){
+  if(VIEW==='list')return cs.map(cardHtml).join('');  // список как заметка: каждая задача своей строкой, без свёрнутых групп (02.12.2026)
   var by={},h='',seen={},t=tday(0);
   cs.forEach(function(c){var k=groupOf(c);if(k)(by[k]=by[k]||[]).push(c);});
   cs.forEach(function(c){
