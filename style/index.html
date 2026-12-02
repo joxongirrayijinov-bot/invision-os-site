@@ -171,7 +171,7 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
   function list(a){ return a && a.length ? a.map(function(x){ return '<div style="padding:4px 0;border-top:1px solid var(--line)">' + esc(x) + '</div>'; }).join('') : '<div class="empty" style="padding:8px">пока пусто</div>'; }
   function render(){
     var h = '<div class="hero"><div class="lbl"><span>Jaxongir Style · OS</span><span>' + esc(D.made.slice(8,10)+'.'+D.made.slice(5,7)+' '+D.made.slice(11)) + '</span></div>' +
-      '<div class="sum">3 агента</div><div class="upd">👔 Стилист · 🧴 Уход · 💪 Тренер — работают по твоей папке «Self»</div></div>';
+      '<div class="sum">' + D.agents.length + ' агентов</div><div class="upd">' + D.agents.map(function(a){return a.ic+' '+esc(a.name);}).join(' · ') + '</div></div>';
     h += '<h2>Агенты</h2>';
     D.agents.forEach(function(a){
       h += card('<div style="display:flex;gap:10px;align-items:center"><div style="font-size:26px">' + a.ic + '</div><div style="flex:1"><b style="font-size:16px">' + esc(a.name) +
