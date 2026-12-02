@@ -400,15 +400,14 @@ function shown(){
 function shortDue(d){var t=tday(0);if(d===t)return'сегодня';if(d===tday(1))return'завтра';if(d===tday(-1))return'вчера';return dnice(d);}
 function cardHtml(c){
   var t=tday(0), m=[], open=c.col!=='done', imp=!!c.imp&&open, L=VIEW==='list';
-  if(L){ // список — без значков: только слова и срок (24.11.2026, «убери лишнее»)
-    if(open&&c.col==='doing')m.push('<span class="mk on" data-mk="1">в процессе</span>');
-    if(open&&c.col==='wait')m.push('<span class="mk">ждём ответ</span>');
+  if(L){ // список — точно как Заметки (02.12.2026, «зачем огоньки и всякие вещи»): кружок и текст, больше ничего
+    imp=false;m=[];
   }else{
     if(isAgent(c))m.push('🤖');
     if(c.remind&&open)m.push('🔔'+(c.remind.slice(0,10)===t?' '+esc(c.remind.slice(11,16)):''));
     if(c.note)m.push('≡');
   }
-  if(c.due&&open)m.push('<span class="'+(c.due<t?'red':c.due===t?'amb':'')+'">'+esc(shortDue(c.due))+'</span>');
+  if(c.due&&open&&!L)m.push('<span class="'+(c.due<t?'red':c.due===t?'amb':'')+'">'+esc(shortDue(c.due))+'</span>');
   return '<div class="card'+(open?'':' dn')+(imp?' imp':'')+(c._new?' new':'')+'" data-id="'+esc(c.id)+'" style="--f:'+(FC[c.folder]||'var(--muted)')+'"><div class="cin">'+
     '<button class="chk" aria-label="'+(open?'Готово':'Вернуть')+'"></button><div class="cb"><div class="ct">'+(imp?'<span class="fire">🔥</span>':'')+'<span class="ttl">'+esc(c.title)+'</span>'+
     (m.length?'<span class="cm">'+m.join(' ')+'</span>':'')+'</div></div></div></div>';
@@ -439,7 +438,7 @@ function cardsHtml(cs){
     if(seen[k])return;seen[k]=1;
     var g=by[k], open=!!GOPEN[k]||!!SEARCH||!!FILTER, m=[];
     var fire=g.filter(function(x){return x.imp;}).length, ov=g.filter(function(x){return x.due&&x.due<t;}).length, td=g.filter(function(x){return x.due===t;}).length;
-    if(fire)m.push('🔥'+fire);
+    if(fire&&VIEW!=='list')m.push('🔥'+fire);
     if(ov)m.push('<span class="red">просрочено '+ov+'</span>');
     if(td)m.push('<span class="amb">сегодня '+td+'</span>');
     h+='<div class="grp'+(open?' on':'')+'" data-g="'+esc(k)+'" data-last="'+esc(g[g.length-1].id)+'" role="button" aria-expanded="'+open+'"><i>›</i><span class="gn">'+esc(D.groups[k][0])+'</span><span class="gc">'+g.length+'</span>'+(m.length?'<span class="cm">'+m.join(' ')+'</span>':'')+'</div>';
@@ -462,10 +461,14 @@ function renderBoard(){
   var fo=Object.keys(D.folders), fr=function(c){return TAB==='all'?fo.indexOf(c.folder):0;};  // во «Все»: INVISION, потом Блог, потом Личное (26.11.2026)
   var byImpPos=function(a,b){return(fr(a)-fr(b))||(!!b.imp-!!a.imp)||((a.pos||0)-(b.pos||0));};
   if(L){ // список: одна колонка, как Заметки (24.11.2026): важные, затем «в процессе», затем остальные; «Готово» внизу
-    var rank=function(c){return fr(c)*10+(c.imp?0:2)+(c.col==='doing'?0:1);};
-    var open=v.filter(function(c){return c.col!=='done';}).sort(function(a,b){return(rank(a)-rank(b))||((a.pos||0)-(b.pos||0));});
+    var byPos=function(a,b){return(a.pos||0)-(b.pos||0);};
+    var open=v.filter(function(c){return c.col!=='done';});
     var dn=v.filter(function(c){return c.col==='done';}).sort(function(a,b){return(b.done_at||'')<(a.done_at||'')?-1:1;});
-    h+='<section class="col one"><div class="list" data-col="todo" data-grp="1">'+cardsHtml(open)+'</div></section>';
+    if(TAB==='all')fo.forEach(function(f){  // как разделы заметки: заголовок папки и строки в её порядке
+      var p=open.filter(function(c){return c.folder===f;}).sort(byPos);
+      if(p.length)h+='<section class="col one"><header><span>'+esc(String(D.folders[f]).replace(/^(?![\wА-Яа-яЁё])\S+\s/,''))+'</span><span class="cc">'+p.length+'</span></header><div class="list" data-col="todo" data-grp="1">'+cardsHtml(p)+'</div></section>';
+    });
+    else h+='<section class="col one"><div class="list" data-col="todo" data-grp="1">'+cardsHtml(open.sort(byPos))+'</div></section>';
     if(dn.length)h+=secHtml('done','Готово',dn,false,DSHUT,false);
   }else{
     ORDER.forEach(function(col){
