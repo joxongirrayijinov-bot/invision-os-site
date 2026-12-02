@@ -494,7 +494,7 @@ function applyView(){
   var L=VIEW==='list';
   $('board').classList.toggle('lst',L);
   document.documentElement.classList.toggle('plain',L);
-  $('lnew').hidden=!L;$('fab').hidden=L;
+  $('lnew').hidden=!L;$('fab').hidden=L;$('fls').hidden=L;if(L)FILTER=null;  // список как Заметки: без строки фильтров (02.12.2026)
   $('vw').textContent=L?'▦':'☰';$('vw').setAttribute('aria-label',L?'Показать доской':'Показать списком');
 }
 // правка прямо в строке (только в списке): тап по названию — курсор в строке, Enter или уход — сохранить
