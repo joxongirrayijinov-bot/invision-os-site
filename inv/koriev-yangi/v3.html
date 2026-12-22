@@ -40,7 +40,7 @@ a.btn::after{content:"→";margin-left:10px;transition:transform .3s var(--ease)
 .hero .btn{margin-top:26px;width:100%;max-width:340px}
 .fon{position:absolute;z-index:-1;inset:0;overflow:hidden;background:var(--bg)}
 .fon img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.fon video::-webkit-media-controls{display:none!important}
-.fon::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,26,21,.74),rgba(8,26,21,.42) 14%,rgba(8,26,21,.56) 36%,rgba(8,26,21,.6) 60%,rgba(8,26,21,.72) 76%,rgba(8,26,21,.95) 88%,#081a15 98%)}
+.fon::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,26,21,.62),rgba(8,26,21,.3) 14%,rgba(8,26,21,.46) 34%,rgba(8,26,21,.5) 56%,rgba(8,26,21,.52) 76%,rgba(8,26,21,.93) 89%,#081a15 98%)}
 .yol{position:absolute;z-index:1;top:88px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:left}
 .yol button{background:none;border:0;padding:8px 0 10px;text-align:left;font-size:13.5px;color:var(--t3);cursor:pointer;transition:color .4s}
 .yol i{display:block;height:2px;border-radius:2px;background:rgba(238,245,241,.22);overflow:hidden;margin-bottom:9px}.yol i::before{content:"";display:block;height:100%;background:var(--gd);transform:scaleX(var(--p,0));transform-origin:0 50%}
@@ -146,7 +146,7 @@ html.ochiq{overflow:hidden}
 @media(min-width:820px){section{padding:132px 0}.w{padding:0 32px}.in{font-size:19px}
 header{height:68px;padding:0 10px 0 28px}header nav{display:flex;gap:30px;font-size:15px;color:var(--t2)}header nav a{transition:color .25s}header nav a:hover{color:#fff}header a.s{display:flex}.bg,#mn{display:none!important}
 .hero{padding-top:120px}.hero .sub{font-size:19px}.hero .btn{width:auto;min-width:290px}.yol{top:100px;margin:0 auto;gap:14px}.yol button{font-size:15px}
-.fon::after{background:linear-gradient(rgba(8,26,21,.72),rgba(8,26,21,.46) 30%,rgba(8,26,21,.6) 62%,rgba(8,26,21,.92) 86%,#081a15 99%)}
+.fon::after{background:linear-gradient(rgba(8,26,21,.66),rgba(8,26,21,.4) 26%,rgba(8,26,21,.5) 62%,rgba(8,26,21,.92) 86%,#081a15 99%)}
 .nums{padding-top:34px!important;padding-bottom:44px!important;font-size:15px;margin-bottom:0}.nums b{font-size:64px}
 .city{grid-template-columns:repeat(4,1fr);gap:14px}.city button{height:440px}.city em{top:16px;right:16px}.city b{font-size:30px}
 .nega{grid-template-columns:repeat(3,1fr);gap:16px}.nega li{padding:34px 32px 38px}.nega b{font-size:68px}
@@ -183,7 +183,7 @@ form{padding:32px 30px 28px}.vid img{aspect-ratio:16/8}.fix{display:none}footer{
 <header><a href="#top" aria-label="Koriev Capital"><img src="rasm/logo.svg" alt="Koriev Capital" width="119" height="29"></a><nav><a href="#loyiha">Loyihalar</a><a href="#xizmat">Xizmatlar</a><a href="#tartib">Tartib</a><a href="#jamoa">Jamoa</a><a href="#savol">Savollar</a></nav><a class="s" href="#ariza">Ariza qoldirish</a><button type="button" class="bg" id="bg" aria-label="Menyu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button></header>
 <div id="mn" hidden><a href="#loyiha">Loyihalar</a><a href="#xizmat">Xizmatlar</a><a href="#tartib">Tartib</a><a href="#jamoa">Jamoa</a><a href="#savol">Savollar</a><a href="#ariza">Ariza qoldirish →</a></div>
 <main id="top">
-<div class="hero"><div class="fon" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/fon-ikki-katta.webp"><img src="rasm/fon-ikki.webp" alt="" width="1080" height="1920" decoding="async" fetchpriority="high"></picture></div>
+<div class="hero"><div class="fon" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/fon-ikki-katta.webp"><img src="rasm/fon-ikki.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture></div>
 <div class="w"><h1>Makka, Madina, Jidda va Dubayda uy. Hujjatigacha yoningizda bo‘lamiz.</h1>
 <p class="sub k2">Uch aka-uka, ikki davlat. Shartnomani imzodan oldin birga o‘qiymiz.</p>
 <a class="btn k3" href="#ariza" id="cta">Konsultatsiyaga yozilish</a></div>
@@ -230,7 +230,7 @@ form{padding:32px 30px 28px}.vid img{aspect-ratio:16/8}.fix{display:none}footer{
 <button class="btn" type="submit">Ariza qoldirish</button>
 <button class="sk" type="button" hidden>O‘tkazib yuborish</button>
 </form><div class="nat" id="tayyor" hidden><b>Rahmat, arizangiz yozildi.</b><p>Bu namuna, ariza hech qayerga ketmadi.</p></div></div></div></section></main>
-<footer><div class="w"><p>Biz daromad va’da qilmaymiz. Narx va shartlar loyiha hujjatiga bog‘liq.</p><p><a href="maxfiylik.html">Maxfiylik siyosati</a></p><p>Shahar kadrlari: Pexels, Mixkit. Al Alyaa renderlari va qurilish videosi: Knowledge Economic City. Padel Living Residences renderlari: Dar Global. Qolgan suratlar: Koriev Capital. Renderlar tasviriy, yakuniy ko‘rinish farq qilishi mumkin.</p></div></footer>
+<footer><div class="w"><p>Biz daromad va’da qilmaymiz. Narx va shartlar loyiha hujjatiga bog‘liq.</p><p><a href="maxfiylik.html">Maxfiylik siyosati</a></p><p>Shahar kadrlari: Pexels, Mixkit. Birinchi ekran: Madina — King Eliot (Wikimedia Commons, CC BY-SA 4.0), Dubay — Robert Bock (Unsplash, CC0). Al Alyaa renderlari va qurilish videosi: Knowledge Economic City. Padel Living Residences renderlari: Dar Global. Qolgan suratlar: Koriev Capital. Renderlar tasviriy, yakuniy ko‘rinish farq qilishi mumkin.</p></div></footer>
 <dialog id="ld" aria-labelledby="ldn"><div class="ich"><div class="gal" id="gal"><div class="ro-l" id="rol" tabindex="0" role="region" aria-label="Surat va videolar"></div><p class="gt" id="gt" aria-live="polite"></p><span class="gn" id="gn"></span><div class="gb"><i></i></div><button type="button" class="yo-b ol" aria-label="Oldingi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="yo-b or" aria-label="Keyingi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="lt" id="lt"></div></div><button type="button" class="yo-b" id="yop" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="past"><button type="button" class="btn" id="lar">Shu loyiha bo‘yicha ariza</button></div></dialog>
 <div class="fix off" id="fix"><span>Zoom konsultatsiya<small>Oilangiz bilan birga</small></span><a class="btn" href="#ariza">Ariza qoldirish</a></div>
 <script>
