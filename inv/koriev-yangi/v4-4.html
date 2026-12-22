@@ -272,7 +272,7 @@ section .ey{margin-bottom:14px}
 /* первый экран */
 .h4{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#020504;overflow:hidden}
 .h4f{position:absolute;inset:0;z-index:-1}
-.h4f img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.h4f img{position:absolute;left:0;top:-12%;display:block;width:100%;height:112%;object-fit:cover;object-position:50% 50%}
 .h4f::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,5,4,.55),rgba(2,5,4,0) 15%,rgba(2,5,4,0) 36%,rgba(2,5,4,.8) 60%,rgba(2,5,4,.97) 88%)}
 .h4x{padding-top:120px;padding-bottom:18px}
 .h4 h1{margin-top:14px;font-size:clamp(33px,9vw,70px);line-height:1.08;max-width:12.5em}
@@ -320,7 +320,6 @@ section .ey{margin-bottom:14px}
 .qo{margin-top:28px;border:1px solid var(--line2);border-radius:20px;background:var(--s1)}
 .qo>summary{list-style:none;cursor:pointer;min-height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:550;font-size:16px}
 .qo>summary::-webkit-details-marker{display:none}
-.qo>summary::after{content:"+";font-size:26px;font-weight:300;line-height:1;color:var(--gdh)}.qo[open]>summary::after{content:"–"}
 .qo>:not(summary){margin-left:14px;margin-right:14px}.qo>.in{margin-top:0;font-size:15.5px}.qo>.cmp,.qo>.fq2{margin-top:14px}.qo>:last-child{margin-bottom:18px}
 /* защита покупателя */
 .hm{margin-top:30px}
@@ -341,7 +340,7 @@ section .ey{margin-bottom:14px}
 @media(min-width:820px){
 section{padding:128px 0}
 .h4{justify-content:center;min-height:max(100vh,720px);background:#000}
-.h4f img{position:absolute;left:auto;right:max(3vw,calc(50vw - 620px));top:-9%;width:auto;height:126%;object-fit:contain}
+.h4f img{left:auto;right:max(3vw,calc(50vw - 620px));top:-9%;width:auto;height:126%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
 .h4f::after{background:linear-gradient(90deg,#000 34%,rgba(0,0,0,0) 62%),linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 78%,#000)}
 .h4x{padding-top:150px;padding-bottom:80px}
 .h4 h1{max-width:10.6em}.h4 .sub{font-size:19px}
@@ -366,6 +365,8 @@ section{padding:128px 0}
 .fo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:visible;margin:14px 0 0;padding:0}.fo li{max-width:none}
 }
 @media(hover:hover){.mk img,.kt img,.kbi img{transition:transform .9s var(--ease)}.mk button:hover img,.kt button:hover img,.kbi:hover img{transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.js .h4 .so>span{transform:none;animation:sz .6s var(--ease) calc(.1s + var(--i)*25ms) both}.h4f img{animation:fo .8s both}}
+.oq .fch button[aria-pressed=true]{background:#15352D;border-color:#15352D;color:#eef5f1}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Koriev Capital","description":"Dubay va Saudiya Arabistonida (Makka, Madina, Jidda) ko‘chmas mulk bo‘yicha maslahat va hamrohlik.","areaServed":["Dubai","Makkah","Madinah","Jeddah"],"sameAs":["https://t.me/korievcapital","https://www.instagram.com/koriev_capital/"]}</script>
 </head><body><a class="sk0" href="#top">Asosiy qismga o‘tish</a>
