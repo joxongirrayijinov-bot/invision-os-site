@@ -543,15 +543,27 @@ section[id]{scroll-margin-top:76px}
 .til a{padding:8px 7px;color:rgba(255,255,255,.55);text-decoration:none;border-radius:8px}
 html[lang=uz] .til a[data-l=uz],html[lang=ru] .til a[data-l=ru],html[lang=en] .til a[data-l=en]{color:#C9AD7F;font-weight:600}
 @media(min-width:820px){.til{margin-left:18px;margin-right:0;order:5}}
+
+/* V4.6 hook */
+.h6c{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;animation:h5i 1s var(--ease) 1.4s both}
+.h6c li{padding:7px 12px;border:1px solid rgba(227,205,163,.45);border-radius:99px;background:rgba(8,26,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;color:#eef5f1;white-space:nowrap}
+.h6c li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#C9AD7F;margin-right:8px;vertical-align:middle}
+.h5 h1{font-size:clamp(32px,9vw,44px)}
+.h5 h1>.h5g{font-size:.56em}
+.h5 .sub{display:none}
+.h5::before{background:linear-gradient(180deg,rgba(8,26,21,.6) 0,rgba(8,26,21,.05) 16%,rgba(8,26,21,.1) 34%,rgba(8,26,21,.86) 50%,rgba(8,26,21,.97) 70%,#081a15 100%)}
+@media(min-width:820px){.h6c{margin-top:22px}.h6c li{font-size:13.5px;padding:9px 16px}.h5 h1{font-size:clamp(48px,5vw,78px);max-width:11.5em}.h5 .sub{display:block;font-size:17.5px}
+.h5::before{background:linear-gradient(90deg,rgba(8,26,21,.96) 0,rgba(8,26,21,.88) 38%,rgba(8,26,21,.45) 62%,rgba(8,26,21,.08) 84%),linear-gradient(180deg,rgba(8,26,21,.55) 0,rgba(8,26,21,0) 22%,rgba(8,26,21,0) 62%,rgba(8,26,21,.86) 100%)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Koriev Capital","description":"Dubay va Saudiya Arabistonida (Makka, Madina, Jidda) ko‘chmas mulk bo‘yicha maslahat va hamrohlik.","areaServed":["Dubai","Makkah","Madinah","Jeddah"],"sameAs":["https://t.me/korievcapital","https://www.instagram.com/koriev_capital/"]}</script>
 </head><body><a class="sk0" href="#top">Skip to main content</a>
 <header><a href="#top" aria-label="Koriev Capital"><img src="rasm/v46/logo.svg" alt="Koriev Capital" width="119" height="29"></a><nav aria-label="Main"><a href="#katalog">Projects</a><a href="#loyiha">Markets</a><a href="#jamoa">About us</a><a href="#ariza">Contact</a></nav><a class="s" href="#ariza">Consultation</a><div class="til" aria-label="Til"><a href="v4-6.html" data-l="uz">UZ</a><a href="v4-6-ru.html" data-l="ru">RU</a><a href="v4-6-en.html" data-l="en">EN</a></div><button type="button" class="bg" id="bg" aria-label="Menu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button></header>
 <div id="mn" hidden><a href="#katalog">Projects</a><a href="#loyiha">Markets</a><a href="#jamoa">About us</a><a href="#savol">FAQ</a><a href="#ariza">Book a consultation →</a></div>
 <main id="top">
-<div class="h5"><div class="h5f" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/v46/hero-d.webp"><img src="rasm/v46/hero-m.webp" width="720" height="1280" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
-<div class="w h5x"><div class="h5t"><p class="ey">Dubai · Makkah · Madinah · Jeddah</p><h1>Homes in Makkah, Madinah, Jeddah and Dubai. <span class="h5g">We stay by your side until the title deed.</span></h1>
-<p class="sub">Three brothers, two countries. We read the contract with you before you sign.</p>
+<div class="h5"><div class="h5f" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/v46/hero-d.webp"><img src="rasm/v46/hero-m2.webp" width="720" height="1280" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+<div class="w h5x"><div class="h5t"><p class="ey">Dubai · Makkah · Madinah · Jeddah</p><h1>Your own home in Makkah and Madinah. Now it is possible. <span class="h5g">Since 2026, Muslims from abroad can own a home in their own name.</span></h1>
+<p class="sub">We help you choose a home in Dubai and Saudi Arabia, read the contract with you before you sign, and stay with you until the title deed.</p>
+<ul class="h6c"><li>Sharia-compliant contract</li><li>No mortgage, instalments</li><li>3 brothers, since 2020</li></ul>
 <div class="h5b"><a class="btn" href="#ariza" id="cta">Book a consultation</a><a class="btn b2" href="#katalog">View projects</a></div></div><ol class="h5s" aria-hidden="true"><li class="h5on"><i></i>Makkah</li><li><i></i>Madinah</li><li><i></i>Dubai</li><li><i></i>Interior</li></ol></div>
 <p class="h5n">Illustrative footage</p></div>
 
@@ -788,7 +800,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a'))yopM()});addEventListene
 (function(){var h=document.querySelector('.h5'),v=h&&h.querySelector('video');if(!v)return;
 var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
 var li=[].slice.call(h.querySelectorAll('.h5s li')),k=0,S=3.2;
-function go(){v.src='rasm/v46/hero-'+(matchMedia('(min-width:820px)').matches?'d':'m')+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function go(){v.src='rasm/v46/hero-'+(matchMedia('(min-width:820px)').matches?'d':'m2')+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 v.addEventListener('playing',function(){h.classList.add('h5pl')});
 v.addEventListener('timeupdate',function(){var n=Math.floor(v.currentTime/S)%4;if(n!==k){k=n;li.forEach(function(l,i){l.classList.toggle('h5on',i===n)})}});
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!v.src)return;if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.05}).observe(h);
