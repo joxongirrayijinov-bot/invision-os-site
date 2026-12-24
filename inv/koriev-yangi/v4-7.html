@@ -649,7 +649,7 @@ html[lang=uz] .til a[data-l=uz],html[lang=ru] .til a[data-l=ru],html[lang=en] .t
 <script>
 (()=>{
 /* V4.4.2. SOZLAMA. URL: ariza_server.gs manzili (server tasdig‘i bilan). Bot tokeni bu yerga yozilmaydi. */
-const CFG={URL:'',WA:'',TG:'',RAHMAT:'rahmat.html',NOM:'konsultatsiya',
+const CFG={URL:'https://145-241-122-25.sslip.io:8443/crm/in/xnkBAT9nrk1lXCcr5mIX_aF9',WA:'',TG:'',RAHMAT:'rahmat.html',NOM:'konsultatsiya',
 /* Haqiqiy sharhlar: {nom:'Ism',kim:'Shahar, nima oldi',matn:'So‘zi',rasm:'rasm/x.webp',video:'x.mp4'}.
    Faqat mijoz roziligi bilan. Bo‘sh bo‘lsa, blok chiqarilgan saytda ko‘rinmaydi. */
 SHARH:[],};
@@ -789,7 +789,7 @@ const yuk=q=>({id,bosqich:q,nom:CFG.NOM,ism:E.ism.value.trim(),tel:'+'+raqam(E.t
 /* Muvaffaqiyat faqat server {ok:true} qaytarganda. Tarmoq xatosi: false, server rad etsa: 'rad'. */
 const yubor=async q=>{if(CFG.NAMUNA||E.veb.value||ALOQA)return true;
   for(let n=0;n<2;n++){const a=new AbortController,t=setTimeout(()=>a.abort(),12000);
-    try{const r=await fetch(CFG.URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(yuk(q)),signal:a.signal});clearTimeout(t);
+    try{const r=await fetch(CFG.URL,{method:'POST',body:(y=>new URLSearchParams(Object.entries({name:y.ism,phone:y.tel,yonalish:y.yonalish,maqsad:y.maqsad,byudjet:y.byudjet,muddat:y.muddat,joy:y.joy,telegram:y.tg,savol:y.savol,qadam:y.bosqich,sahifa:y.sahifa,...y.utm}).filter(e=>e[1])))(yuk(q)),signal:a.signal});clearTimeout(t);
       if(r.ok){const j=await r.json().catch(()=>null);return j&&j.ok===true?true:'rad'}
       if(r.status<500)return 'rad'}catch(_){clearTimeout(t)}
     await new Promise(r=>setTimeout(r,1200))}return false};
