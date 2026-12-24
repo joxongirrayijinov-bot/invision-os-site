@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#333}iframe{border:0;display:block}</style><script>
-const q=new URLSearchParams(location.search);document.write('<iframe id="f" width="'+(q.get('w')||390)+'" height="'+q.get('h')+'" src="'+q.get('u')+'"></iframe>');
-addEventListener('load',()=>{const f=document.getElementById('f'),d=f.contentDocument,js=q.get('js');f.contentWindow.onerror=m=>console.log('JSERR '+m);if(js)setTimeout(()=>{try{console.log('RES '+f.contentWindow.eval(js))}catch(e){console.log('JSERR '+e)}},1500)});
-</script>
