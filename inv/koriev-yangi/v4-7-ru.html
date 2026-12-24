@@ -814,7 +814,7 @@ fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
   if(!CFG.NAMUNA&&!E.veb.value&&!E.maqsad.value.startsWith('Boshqa'))iz('Lead',{eventID:'lead_'+id});
   if(q===1&&!CFG.NAMUNA&&!ALOQA&&!E.veb.value)try{sessionStorage.setItem('kc_yub','1')}catch(_){}
   q=2;$('#q1').hidden=true;$('#q2').hidden=false;sk.hidden=false;btn.textContent='Отправить ответы';
-  $('#qad').textContent='Шаг 2, по желанию';$('#izoh').textContent=(CFG.NAMUNA?'Форма пока не подключена, заявка не отправлена.':ALOQA?'Ещё один шаг: в конце сообщение откроется в мессенджере, отправьте его.':'Ваша заявка принята.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
+  $('#qad').textContent='Шаг 2, по желанию';$('#izoh').textContent=(CFG.NAMUNA?'Форма пока не подключена, заявка не отправлена.':ALOQA?'Ещё один шаг: в конце сообщение откроется в мессенджере, отправьте его.':'Ваша заявка принята. Мы очень скоро с вами свяжемся.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
   $('#ariza').scrollIntoView();E.maqsad.focus({preventScroll:true})});
 sk.onclick=tugat;
 

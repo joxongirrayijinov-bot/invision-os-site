@@ -814,7 +814,7 @@ fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
   if(!CFG.NAMUNA&&!E.veb.value&&!E.maqsad.value.startsWith('Boshqa'))iz('Lead',{eventID:'lead_'+id});
   if(q===1&&!CFG.NAMUNA&&!ALOQA&&!E.veb.value)try{sessionStorage.setItem('kc_yub','1')}catch(_){}
   q=2;$('#q1').hidden=true;$('#q2').hidden=false;sk.hidden=false;btn.textContent='Send answers';
-  $('#qad').textContent='Step 2, optional';$('#izoh').textContent=(CFG.NAMUNA?'The form is not connected yet; the enquiry was not sent.':ALOQA?'One more step: at the end the message opens in your messenger, and you send it.':'Your enquiry has been received.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
+  $('#qad').textContent='Step 2, optional';$('#izoh').textContent=(CFG.NAMUNA?'The form is not connected yet; the enquiry was not sent.':ALOQA?'One more step: at the end the message opens in your messenger, and you send it.':'Your enquiry has been received. We will contact you very soon.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
   $('#ariza').scrollIntoView();E.maqsad.focus({preventScroll:true})});
 sk.onclick=tugat;
 
