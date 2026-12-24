@@ -583,6 +583,11 @@ html[lang=uz] .til a[data-l=uz],html[lang=ru] .til a[data-l=ru],html[lang=en] .t
 
 #ariza.ok .ey{display:none}
 #ariza.ok h2::before{content:'';display:block;width:64px;height:64px;margin-bottom:20px;border-radius:50%;background:#15352D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23F1EEE5' stroke-width='1.6'%3E%3Cpath d='M3 7.4l2.8 2.8L11 4.4'/%3E%3C/svg%3E") center/38px no-repeat}
+
+.tq>p{margin-top:24px;font-weight:600}
+.tq ol{margin:12px 0 28px;padding-left:22px}
+.tq li{padding:8px 0}
+.tq .btn{display:flex;justify-content:center;width:100%;text-decoration:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Koriev Capital","description":"Dubay va Saudiya Arabistonida (Makka, Madina, Jidda) ko‘chmas mulk bo‘yicha maslahat va hamrohlik.","areaServed":["Dubai","Makkah","Madinah","Jeddah"],"sameAs":["https://t.me/korievcapital","https://www.instagram.com/koriev_capital/","https://www.youtube.com/@KorievCapital"]}</script>
 </head><body><a class="sk0" href="#top">Skip to main content</a>
@@ -641,7 +646,7 @@ html[lang=uz] .til a[data-l=uz],html[lang=ru] .til a[data-l=ru],html[lang=en] .t
 <p class="msg" role="alert"></p>
 <button class="btn" type="submit">Send enquiry</button>
 <button class="sk" type="button" hidden>Skip</button>
-</form><div class="nat" id="tayyor" hidden><b>Enquiry not sent.</b><p>The form is not connected yet. Once it is, your enquiry will go to the Koriev Capital team.</p></div></div></div></section></main>
+</form><div class="tq" id="tq" hidden><p>What happens next:</p><ol><li>We will call you during working hours.</li><li>Together we will pick a convenient Zoom time.</li><li>Meanwhile, take a look at our Telegram channel.</li></ol><a class="btn" href="https://t.me/korievcapital" target="_blank" rel="noopener">Open the Telegram channel</a></div><div class="nat" id="tayyor" hidden><b>Enquiry not sent.</b><p>The form is not connected yet. Once it is, your enquiry will go to the Koriev Capital team.</p></div></div></div></section></main>
 <footer><div class="w"><div class="ft"><div class="lg"><img src="rasm/v46/logo.svg" alt="Koriev Capital" width="123" height="30"><p>Real estate in Saudi Arabia and Dubai. The three Koriev brothers.</p></div>
 <div><h4>Site</h4><ul><li><a href="#katalog">Projects</a></li><li><a href="#loyiha">Markets</a></li><li><a href="#bozor">Rules</a></li><li><a href="#xizmat">Services</a></li><li><a href="#jamoa">Team</a></li><li><a href="#savol">FAQ</a></li></ul></div>
 <div><h4>Destinations</h4><ul><li>Makkah</li><li>Madinah</li><li>Jeddah</li><li>Dubai, UAE</li></ul></div>
@@ -801,7 +806,7 @@ const tugat=()=>{if(ALOQA){const y=yuk(2);location.href=ALOQA+encodeURIComponent
 let q=1,band=false,bosh=false;if(CFG.NAMUNA)$('#nm').hidden=false;
 fm.addEventListener('focusin',()=>{if(!bosh){bosh=true;iz('InitiateCheckout')}});
 fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
-  try{if(q===1&&!CFG.NAMUNA&&sessionStorage.getItem('kc_yub'))return xato('Your enquiry has already been sent. We will contact you soon.')}catch(_){}
+  if(q===1&&!CFG.NAMUNA&&yubordi()){yopiq();return qabul('We will contact you soon.')}
   if(q===1){
     if(E.ism.value.replace(/[^\p{L}]/gu,'').length<2)return xato('Enter your name.',E.ism);
     if(!telOk(raqam(E.tel.value)))return xato('Enter the full number with country code: +998 90 123 45 67',E.tel);
@@ -816,14 +821,16 @@ fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
   if(q===2)return tugat();
   if(!CFG.NAMUNA&&!E.veb.value&&!E.maqsad.value.startsWith('Boshqa'))iz('Lead',{eventID:'lead_'+id});
   if(q===1&&!CFG.NAMUNA&&!ALOQA&&!E.veb.value)try{sessionStorage.setItem('kc_yub','1')}catch(_){}
+  if(!CFG.NAMUNA&&!ALOQA){if(!E.veb.value)try{localStorage.setItem('kc_ariza',Date.now())}catch(_){}yopiq();return qabul('We will contact you soon.')}
   q=2;$('#q1').hidden=true;$('#q2').hidden=false;sk.hidden=false;btn.textContent='Send answers';
   $('#qad').textContent='Step 2, optional';$('#izoh').textContent=(CFG.NAMUNA?'The form is not connected yet; the enquiry was not sent.':ALOQA?'One more step: at the end the message opens in your messenger, and you send it.':'Your enquiry has been received. We will contact you very soon.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
   if(!CFG.NAMUNA&&!ALOQA){qabul('We will contact you soon. If you like, answer a few more questions so we can prepare for the conversation.')}else $('#ariza').scrollIntoView()});
 sk.onclick=tugat;
+const yubordi=()=>{try{return Date.now()-localStorage.getItem('kc_ariza')<2592e6}catch(_){return false}};
+function yopiq(){fm.hidden=true;$('#tq').hidden=false;$('#fix').style.display='none'}
 function qabul(matn){const a=$('#ariza'),h=$('h2',a);a.classList.add('ok');h.textContent='Your enquiry has been received';$('#izoh').textContent=matn;
   document.activeElement&&document.activeElement.blur();scrollTo({top:h.getBoundingClientRect().top+scrollY-120,behavior:'instant'})}
-addEventListener('pageshow',()=>{let y;try{y=sessionStorage.getItem('kc_yub')}catch(_){}
-  if(y&&!CFG.NAMUNA&&(q===1||!fm.hidden)){const a=$('#ariza');a.classList.add('ok');$('h2',a).textContent='Your enquiry has been received';$('#izoh').textContent='We will contact you soon.';fm.hidden=true}});
+addEventListener('pageshow',()=>{if(yubordi()&&!CFG.NAMUNA){const a=$('#ariza');a.classList.add('ok');$('h2',a).textContent='Your enquiry has been received';$('#izoh').textContent='We will contact you soon.';yopiq()}});
 
 /* Menyu (telefon) */
 {const D=document.documentElement,m=$('#mn'),g=$('#bg'),yopM=()=>{D.classList.remove('mo');m.hidden=true;g.setAttribute('aria-expanded','false')};
