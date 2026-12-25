@@ -837,13 +837,12 @@ fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
   if(q===2)return tugat();
   if(!CFG.NAMUNA&&!E.veb.value&&!E.maqsad.value.startsWith('Boshqa'))iz('Lead',{eventID:'lead_'+id});
   if(q===1&&!CFG.NAMUNA&&!ALOQA&&!E.veb.value)try{sessionStorage.setItem('kc_yub','1')}catch(_){}
-  if(!CFG.NAMUNA&&!ALOQA){if(!E.veb.value)try{localStorage.setItem('kc_ariza2',Date.now()+'|'+raqam())}catch(_){}yopiq();return qabul('Tez orada siz bilan bog‘lanamiz.')}
+  if(!CFG.NAMUNA&&!ALOQA){if(!E.veb.value)try{localStorage.setItem('kc_ariza2',Date.now()+'|'+raqam(E.tel.value))}catch(_){}yopiq();return qabul('Tez orada siz bilan bog‘lanamiz.')}
   q=2;$('#q1').hidden=true;$('#q2').hidden=false;sk.hidden=false;btn.textContent='Javoblarni yuborish';
   $('#qad').textContent='2-qadam, ixtiyoriy';$('#izoh').textContent=(CFG.NAMUNA?'Forma hali ulanmagan, ariza yuborilmadi.':ALOQA?'Yana bir qadam: oxirida xabar messenjerda ochiladi, uni yuborasiz.':'Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
   if(!CFG.NAMUNA&&!ALOQA){qabul('Tez orada siz bilan bog‘lanamiz. Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.')}else $('#ariza').scrollIntoView()});
 sk.onclick=tugat;
-const raqam=()=>fm.querySelector('[type=tel]').value.replace(/\D/g,'');
-const yubordi=()=>{try{const [t,n]=(localStorage.getItem('kc_ariza2')||'').split('|');return !!n&&n===raqam()&&Date.now()-t<2592e6}catch(_){return false}};
+const yubordi=()=>{try{const [t,n]=(localStorage.getItem('kc_ariza2')||'').split('|');return !!n&&n===raqam(E.tel.value)&&Date.now()-t<2592e6}catch(_){return false}};
 function yopiq(){fm.hidden=true;$('#tq').hidden=false;$('#fix').style.display='none';
   let n=E.ism.value.trim();try{n?localStorage.setItem('kc_ism',n):n=localStorage.getItem('kc_ism')||''}catch(_){}
   $('#tqi').textContent=n?', '+n:''}

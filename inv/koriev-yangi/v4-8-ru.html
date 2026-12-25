@@ -837,13 +837,12 @@ fm.addEventListener('submit',async e=>{e.preventDefault();if(band)return;
   if(q===2)return tugat();
   if(!CFG.NAMUNA&&!E.veb.value&&!E.maqsad.value.startsWith('Boshqa'))iz('Lead',{eventID:'lead_'+id});
   if(q===1&&!CFG.NAMUNA&&!ALOQA&&!E.veb.value)try{sessionStorage.setItem('kc_yub','1')}catch(_){}
-  if(!CFG.NAMUNA&&!ALOQA){if(!E.veb.value)try{localStorage.setItem('kc_ariza2',Date.now()+'|'+raqam())}catch(_){}yopiq();return qabul('Мы очень скоро с вами свяжемся.')}
+  if(!CFG.NAMUNA&&!ALOQA){if(!E.veb.value)try{localStorage.setItem('kc_ariza2',Date.now()+'|'+raqam(E.tel.value))}catch(_){}yopiq();return qabul('Мы очень скоро с вами свяжемся.')}
   q=2;$('#q1').hidden=true;$('#q2').hidden=false;sk.hidden=false;btn.textContent='Отправить ответы';
   $('#qad').textContent='Шаг 2, по желанию';$('#izoh').textContent=(CFG.NAMUNA?'Форма пока не подключена, заявка не отправлена.':ALOQA?'Ещё один шаг: в конце сообщение откроется в мессенджере, отправьте его.':'Ваша заявка принята. Мы очень скоро с вами свяжемся.')+' Xohlasangiz, yana bir nechta savolga javob bering: suhbatga tayyorlanib kelamiz.';
   if(!CFG.NAMUNA&&!ALOQA){qabul('Мы скоро с вами свяжемся. Если хотите, ответьте ещё на несколько вопросов: подготовимся к разговору.')}else $('#ariza').scrollIntoView()});
 sk.onclick=tugat;
-const raqam=()=>fm.querySelector('[type=tel]').value.replace(/\D/g,'');
-const yubordi=()=>{try{const [t,n]=(localStorage.getItem('kc_ariza2')||'').split('|');return !!n&&n===raqam()&&Date.now()-t<2592e6}catch(_){return false}};
+const yubordi=()=>{try{const [t,n]=(localStorage.getItem('kc_ariza2')||'').split('|');return !!n&&n===raqam(E.tel.value)&&Date.now()-t<2592e6}catch(_){return false}};
 function yopiq(){fm.hidden=true;$('#tq').hidden=false;$('#fix').style.display='none';
   let n=E.ism.value.trim();try{n?localStorage.setItem('kc_ism',n):n=localStorage.getItem('kc_ism')||''}catch(_){}
   $('#tqi').textContent=n?', '+n:''}
