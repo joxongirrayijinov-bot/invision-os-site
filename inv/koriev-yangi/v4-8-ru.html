@@ -605,13 +605,25 @@ html[lang=uz] .til a[data-l=uz],html[lang=ru] .til a[data-l=ru],html[lang=en] .t
 
 .nums{row-gap:22px}
 .nums .nz{grid-column:1/-1;font-size:12px;line-height:1.5;opacity:.75;max-width:640px}
+
+@media(max-width:819px) and (orientation:portrait){
+.h5{display:block;min-height:0}
+.h5::before{display:none}
+.h5f{position:relative;inset:auto;z-index:0;height:60svh;min-height:380px;overflow:hidden}
+.h5f::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,26,21,.5) 0,rgba(8,26,21,0) 17%,rgba(8,26,21,0) 84%,#081a15 100%)}
+.h5x{padding-top:8px;padding-bottom:30px}
+.h5 .ey,.h5 .sub,.h5 .h6c,.h5 .h5b .b2,.h5 .h5s{display:none}
+.h5 h1{margin-top:0;font-size:clamp(28px,8.2vw,40px)}
+.h5b{margin-top:20px}
+.h5n{top:calc(60svh - 34px);right:16px;writing-mode:horizontal-tb;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Koriev Capital","description":"Dubay va Saudiya Arabistonida (Makka, Madina, Jidda) ko‘chmas mulk bo‘yicha maslahat va hamrohlik.","areaServed":["Dubai","Makkah","Madinah","Jeddah"],"sameAs":["https://t.me/korievcapital","https://www.instagram.com/koriev_capital/","https://www.youtube.com/@KorievCapital"]}</script>
 </head><body><a class="sk0" href="#top">Перейти к основному содержанию</a>
 <header><a href="#top" aria-label="Koriev Capital"><img src="rasm/v46/logo.svg" alt="Koriev Capital" width="119" height="29"></a><nav aria-label="Основное"><a href="#katalog">Проекты</a><a href="#loyiha">Рынки</a><a href="#jamoa">О нас</a><a href="#ariza">Контакты</a></nav><a class="s" href="#ariza">Консультация</a><div class="til" aria-label="Язык"><a href="v4-8.html" data-l="uz">UZ</a><a href="v4-8-ru.html" data-l="ru">RU</a><a href="v4-8-en.html" data-l="en">EN</a></div><button type="button" class="bg" id="bg" aria-label="Меню" aria-expanded="false" aria-controls="mn"><i></i><i></i></button></header>
 <div id="mn" hidden><a href="#katalog">Проекты</a><a href="#loyiha">Рынки</a><a href="#jamoa">О нас</a><a href="#savol">Вопросы</a><a href="#ariza">Записаться на консультацию →</a></div>
 <main id="top">
-<div class="h5"><div class="h5f" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/v46/hero-d3.webp"><img src="rasm/v46/hero-m3.webp" width="720" height="1280" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+<div class="h5"><div class="h5f" aria-hidden="true"><picture><source media="(min-width:820px)" srcset="rasm/v52/hero-d.webp"><img src="rasm/v52/hero-m.webp" width="720" height="1280" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
 <div class="w h5x"><div class="h5t"><p class="ey">Мекка · Медина · Джидда · Дубай · Абу-Даби · Рас-эль-Хайма · Шарджа · Аджман</p><h1>Своё жильё в Мекке и Медине. Теперь это возможно. <span class="h5g">С 2026 года мусульмане из других стран оформляют жильё на себя.</span></h1>
 <p class="sub">Подбираем жильё в Саудовской Аравии и Дубае, читаем договор вместе с вами до подписания и остаёмся рядом до получения документа.</p>
 <ul class="h6c"><li>Договор по шариату</li><li>Без ипотеки, в рассрочку</li><li>3 брата, с 2020 года</li></ul>
@@ -864,7 +876,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a'))yopM()});addEventListene
 (function(){var h=document.querySelector('.h5'),v=h&&h.querySelector('video');if(!v)return;
 var c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
 var li=[].slice.call(h.querySelectorAll('.h5s li')),k=0,S=3.2;
-function go(){v.src='rasm/v51/hero-'+(matchMedia('(min-width:820px)').matches?'d':'m')+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function go(){v.src='rasm/v52/hero-'+(matchMedia('(min-width:820px)').matches?'d':'m')+'.mp4';v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 v.addEventListener('playing',function(){h.classList.add('h5pl')});
 v.addEventListener('timeupdate',function(){var n=Math.floor(v.currentTime/S)%4;if(n!==k){k=n;li.forEach(function(l,i){l.classList.toggle('h5on',i===n)})}});
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){if(!v.src)return;if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.05}).observe(h);
