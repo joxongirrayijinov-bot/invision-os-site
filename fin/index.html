@@ -138,10 +138,19 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
     var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(SALT), iterations:ITER, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
   }
-  async function fetchData(k){
-    var r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+  // GitHub Pages выкладывает новый файл 1–2 минуты, а в самом репозитории он свежий сразу после отправки: сначала берём оттуда.
+  var FRESH = 'https://api.github.com/repos/joxongirrayijinov-bot/invision-os-site/contents/fin/data.json?ref=main';
+  async function fetchPayload(){
+    try {
+      var g = await fetch(FRESH + '&t=' + Date.now(), {cache:'no-store', headers:{Accept:'application/vnd.github.raw+json'}});
+      if (g.ok) return await g.json();
+    } catch(e) {}
+    var r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});  // запасной путь: лимит GitHub или нет связи с ним
     if (!r.ok) throw new Error('net');
-    var p = await r.json(), plain;
+    return r.json();
+  }
+  async function fetchData(k){
+    var p = await fetchPayload(), plain;
     try { plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(p.iv)}, k, b64(p.ct)); } catch(e) { throw new Error('key'); }
     return JSON.parse(new TextDecoder().decode(plain));
   }
@@ -291,7 +300,8 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
     var b = document.getElementById('rf'); if (b && manual) { b.classList.add('spin'); b.textContent = 'Обновляю…'; }
     try {
       var fresh = await fetchData(key);
-      if (JSON.stringify(fresh) !== JSON.stringify(D)) { var open = Array.prototype.map.call(document.querySelectorAll('.op.open'), function(x){ return x.getAttribute('data-i'); });
+      var older = D && Date.parse(fresh.made) < Date.parse(D.made);  // запасная копия может отставать
+      if (!older && JSON.stringify(fresh) !== JSON.stringify(D)) { var open = Array.prototype.map.call(document.querySelectorAll('.op.open'), function(x){ return x.getAttribute('data-i'); });
         D = fresh; render(); open.forEach(function(i){ var el = document.querySelector('.op[data-i="' + i + '"]'); if (el) el.classList.add('open'); }); }
       else if (b && manual) { b.classList.remove('spin'); b.textContent = 'Обновить'; }
     } catch(e) {
@@ -301,7 +311,7 @@ h2{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;le
     busy = false;
   }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) refresh(false); });
-  setInterval(function(){ if (!document.hidden) refresh(false); }, 30000);
+  setInterval(function(){ if (!document.hidden) refresh(false); }, 90000);
 
   (async function start(){
     var raw = await storedKey();
